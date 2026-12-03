@@ -1,9 +1,9 @@
 ---
-name: verify
+name: cufflink-verify
 description: Proves a change to CuffLink works. Runs the full check and the format check, builds the extension, then runs the built copy script in a headless browser on made-up GitHub pull request, Jira and no-match pages and saves a screenshot of each result card. Use after a behavior change, before a release, or when asked to prove the copy works.
 ---
 
-# verify
+# cufflink-verify
 
 Run all steps from the repo root. Stop at the first failure and report it.
 
@@ -13,11 +13,10 @@ The detection and label rules have unit tests. This skill proves the wiring: the
 
 ```sh
 npm ci
-npm test               # lint, type coverage, unit tests, production build
-npm run format:check
+npm test               # lint, format check, type coverage, unit tests, production build
 ```
 
-Both must exit 0. `npm test` leaves the build in `.output/chrome-mv3`. When the icon test fails after a logo SVG change, run `npm run icons` and commit the PNGs.
+It must exit 0. `npm test` leaves the build in `.output/chrome-mv3`. When the icon test fails after a logo SVG change, run `npm run icons` and commit the PNGs.
 
 ## 2. Manual load (optional)
 
@@ -123,3 +122,7 @@ Stop the background server. Keep `$OUT` for the report.
 | 3   | No match            | pass/fail | `<OUT>/03-none.png` |
 
 Under the table, quote the card text of each failed scenario.
+
+## Learned gotchas
+
+When a step in this skill fails or misleads and you verify the fix in the same session, add one dated line here: the symptom, then the fix. When gotchas collect around one cause, fix the cause in the tool and delete them.
