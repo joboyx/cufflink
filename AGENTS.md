@@ -22,26 +22,26 @@ CuffLink is a Chrome MV3 extension, built with WXT and TypeScript. When you pres
 | `docs/images/`                      | README images and the GitHub social preview; HTML sources in `docs/images/src/` (steps: CONTRIBUTING.md) |
 | `docs/store/`                       | Chrome Web Store listing text and images                                                                 |
 | `.github/workflows/`                | `ci.yml` (tests), `tag-release.yml` and `release.yml` (releases)                                         |
-| `.agents/skills/`                   | Repo skills `verify` and `release` (`.claude/skills` links here)                                         |
+| `.agents/skills/`                   | Repo skills `cufflink-verify` and `release` (`.claude/skills` links here)                                |
 | `.output/chrome-mv3/`               | Build output to load unpacked; git-ignored                                                               |
 
 ## Commands
 
 Run from the repo root.
 
-| Task                                    | Command                                                     |
-| --------------------------------------- | ----------------------------------------------------------- |
-| Install                                 | `npm ci`                                                    |
-| Full check (CI)                         | `npm test` (lint, type coverage 100%, unit tests and build) |
-| Unit tests only                         | `npm run test:unit`                                         |
-| Format check                            | `npm run format:check` (fix: `npm run format`)              |
-| Production build                        | `npm run build` → `.output/chrome-mv3`                      |
-| Watch build                             | `npm start`                                                 |
-| Chrome zip                              | `npm run zip` → `.output/cufflink-<version>-chrome.zip`     |
-| Icons from the SVG logo                 | `npm run icons`                                             |
-| Load in Chrome                          | `chrome://extensions` → Developer mode → Load unpacked      |
-| Prove the change in a real page         | Repo skill `verify`                                         |
-| Release (normally automatic on a merge) | Repo skill `release`                                        |
+| Task                                    | Command                                                                   |
+| --------------------------------------- | ------------------------------------------------------------------------- |
+| Install                                 | `npm ci`                                                                  |
+| Full check (CI)                         | `npm test` (lint, format check, type coverage 100%, unit tests and build) |
+| Unit tests only                         | `npm run test:unit`                                                       |
+| Format check                            | `npm run format:check` (fix: `npm run format`)                            |
+| Production build                        | `npm run build` → `.output/chrome-mv3`                                    |
+| Watch build                             | `npm start`                                                               |
+| Chrome zip                              | `npm run zip` → `.output/cufflink-<version>-chrome.zip`                   |
+| Icons from the SVG logo                 | `npm run icons`                                                           |
+| Load in Chrome                          | `chrome://extensions` → Developer mode → Load unpacked                    |
+| Prove the change in a real page         | Repo skill `cufflink-verify`                                              |
+| Release (normally automatic on a merge) | Repo skill `release`                                                      |
 
 ## Behavior
 
@@ -61,11 +61,20 @@ Run from the repo root.
 - Use made-up names only in examples, tests, fixtures and docs: `ABC-123`, `octo-org/my-service`, `group/project`, `example.com`. Never paste real URLs, keys or titles.
 - Keep the extension free of one person's or one team's conventions: no fixed hosts, project keys or account names.
 - Page logic stays in pure modules under `src/lib/` with unit tests. Entry points and `run-copy.ts` hold only the wiring.
-- Every change adds or updates unit tests. `npm test` and `npm run format:check` must pass.
+- Every change adds or updates unit tests. `npm test` must pass.
 - Every exported function, type and constant has a JSDoc block.
 - Commits: Conventional Commits with a scope. Pull requests merge with a merge commit, never a squash.
 
+## Definition of done
+
+A change is done when:
+
+- `npm test` passes; CI runs the same command.
+- New or changed behavior has unit tests.
+- A behavior change passes the repo skill `cufflink-verify`.
+- The pull request into `main` is merged with a merge commit.
+
 ## Skills
 
-- `verify` (`.agents/skills/verify/SKILL.md`): run the checks, build, and prove the copy and the card in a headless browser on a made-up page. Run it after a behavior change.
+- `cufflink-verify` (`.agents/skills/cufflink-verify/SKILL.md`): run the checks, build, and prove the copy and the card in a headless browser on a made-up page. Run it after a behavior change.
 - `release` (`.agents/skills/release/SKILL.md`): how a merge to `main` releases a version, and how to ship a minor or major version.

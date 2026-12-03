@@ -136,7 +136,7 @@ The card must come from the built copy script. A plain `http` page has no clipbo
 | `docs/images/copied-card-jira.png` | `/browse/ABC-123`              | 640×360 at 2           | Light, Jira  |
 | `docs/store/screenshot-2.png`      | `/browse/ABC-123`              | 640×400 at 2           | Light, Jira  |
 
-Check that the card sits over empty page area and that no text line is cut at an edge of the image. For an automated, headless run of the same steps, see the repo skill `.agents/skills/verify/SKILL.md`.
+Check that the card sits over empty page area and that no text line is cut at an edge of the image. For an automated, headless run of the same steps, see the repo skill `.agents/skills/cufflink-verify/SKILL.md`.
 
 ## Pull requests
 
