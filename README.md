@@ -12,7 +12,6 @@
   <a href="https://github.com/joboyx/cufflink/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/joboyx/cufflink/ci.yml?branch=main&label=CI" alt="CI status"></a>
   <a href="https://github.com/joboyx/cufflink/releases/latest"><img src="https://img.shields.io/github/v/release/joboyx/cufflink?label=release" alt="Latest release"></a>
   <a href="https://github.com/joboyx/cufflink/releases"><img src="https://img.shields.io/github/downloads/joboyx/cufflink/total?label=downloads" alt="Total downloads of the release zips"></a>
-  <a href="https://github.com/joboyx/cufflink/commits/main"><img src="https://img.shields.io/github/last-commit/joboyx/cufflink/main" alt="Last commit on main"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
 </p>
 
@@ -21,7 +20,6 @@
   <a href="#what-it-copies"><img src="https://img.shields.io/badge/works%20with-Jira%20%C2%B7%20GitHub%20%C2%B7%20GitLab-6f42c1.svg" alt="Works with Jira, GitHub and GitLab"></a>
   <a href="#permissions"><img src="https://img.shields.io/badge/host%20access-none-2ea44f.svg" alt="Host access: none"></a>
   <a href="PRIVACY.md"><img src="https://img.shields.io/badge/data%20collected-none-2ea44f.svg" alt="Data collected: none"></a>
-  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/TypeScript-100%25%20typed-3178c6.svg?logo=typescript&logoColor=white" alt="TypeScript, 100% type coverage"></a>
 </p>
 
 <p align="center">
@@ -126,17 +124,9 @@ Open the pull request on any tab (Conversation, Commits, Files changed) and pres
 
 Yes. CuffLink reads the URL path, not the host, so it needs no setup for a custom domain.
 
-### Why does my paste show the label with no link?
-
-The app took the plain text version, or you used paste as plain text. Apps that keep links (most chat, docs and mail apps) get the label as a link.
-
 ### Does CuffLink read my pages or send data anywhere?
 
 No. It reads only the active tab, only when you press the shortcut or click the icon, and it makes no network requests. See [Permissions](#permissions) and the [privacy policy](PRIVACY.md).
-
-### Can I change the shortcut?
-
-Yes, in `chrome://extensions/shortcuts`.
 
 ## Limitations
 
