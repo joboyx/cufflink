@@ -11,4 +11,5 @@ coverage
 !AGENTS.md
 !.agents/
 !.claude/
+.claude/worktrees/
 .claude/settings.local.json

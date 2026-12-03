@@ -60,7 +60,7 @@ To try your build in Chrome, run `npm run build`, open `chrome://extensions`, en
 | `test/load-document.ts`          | Test helper that loads an HTML string into the test document                |
 | `assets/`                        | Logo SVGs: `icon.svg` (48 and 128 px) and `icon-small.svg` (16 and 32 px)   |
 | `public/icon/`, `public/fonts/`  | Extension icons and bundled fonts with their licenses                       |
-| `scripts/`                       | Font copy and icon render scripts                                           |
+| `scripts/`                       | Font copy, icon render and release tag scripts                              |
 | `docs/images/`, `docs/store/`    | README images, Chrome Web Store listing; HTML sources in `docs/images/src/` |
 
 After you change a logo SVG, run `npm run icons` and commit the PNGs in `public/icon/`. The icon test fails when a committed PNG does not match a fresh render of its SVG.
@@ -147,4 +147,4 @@ Check that the card sits over empty page area and that no text line is cut at an
 
 ## Release process
 
-Maintainers only. A merge to `main` releases a new version automatically. See the [Release](README.md#release) section of the README.
+A merge to `main` is a release: CI releases every merge whose checks pass, and nobody tags or publishes by hand. See the [Release](README.md#release) section of the README.
