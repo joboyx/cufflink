@@ -110,7 +110,7 @@ Requires Node 20 or newer (`.nvmrc` pins 22).
 
 ### Release
 
-Every merge to `main` publishes the next patch release from the latest tag, with the Chrome zip attached.
+Every merge to `main` whose checks pass publishes the next patch release from the latest tag, with the Chrome zip attached. Nobody tags by hand.
 
 The `package.json` version is the base. A pull request that raises it releases that version instead:
 `npm version X.Y.0 --no-git-tag-version`.
