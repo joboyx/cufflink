@@ -34,7 +34,7 @@ jobs:
     steps:
       # Full history and tags: tag-release.sh picks the next free version. The
       # persisted GITHUB_TOKEN credentials make the later tag push work.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           fetch-tags: true
