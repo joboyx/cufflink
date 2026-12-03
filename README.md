@@ -42,7 +42,7 @@ Typing a link with its key and title by hand is slow. CuffLink does it with one 
 
 - **One shortcut.** Press `Alt+X` (`Option+X` on Mac) or click the toolbar icon. CuffLink copies the link of the issue, pull request or merge request on the page.
 - **Rich text and plain text.** A normal paste gives the label as a link. Paste as plain text gives the same label with no link.
-- **Any host.** CuffLink matches the URL path, not the host. It works on github.com and GitHub Enterprise, on gitlab.com and self-managed GitLab, and on any Jira site.
+- **Any host.** CuffLink matches the URL path, not the host. It works on github.com and GitHub Enterprise, on gitlab.com and self-managed GitLab, and on Jira Cloud or a Jira site at the root of its domain.
 - **Clean URLs.** For a Jira issue, the link is always the browse URL, not the board URL. On a board, CuffLink uses the selected or focused card. From any tab of a pull request, merge request or issue, the link is the overview URL, without the tab, query or anchor.
 - **Long titles.** A label longer than 100 characters gets a cut title that ends with `…`. The `ABC-123`, `my-service!42` or `my-service#42` part is never cut, and the link target stays the full URL.
 - **Result card.** After each copy, a card in the bottom-right corner shows the result, in Tokyo Night colors on a dark page and Tokyo Day colors on a light page.
@@ -122,11 +122,11 @@ Open the pull request on any tab (Conversation, Commits, Files changed) and pres
 
 ### Does it work with GitHub Enterprise, self-managed GitLab and Jira on my own domain?
 
-Yes. CuffLink reads the URL path, not the host, so it needs no setup for a custom domain.
+Yes. CuffLink reads the URL path, not the host, so it needs no setup for a custom domain. A Jira site must be at the root of its domain, such as `https://jira.example.com/browse/ABC-123`.
 
 ### Does CuffLink read my pages or send data anywhere?
 
-No. It reads only the active tab, only when you press the shortcut or click the icon, and it makes no network requests. See [Permissions](#permissions) and the [privacy policy](PRIVACY.md).
+It reads only the active tab, and only when you press the shortcut or click the icon. It sends no data anywhere and makes no network requests. See [Permissions](#permissions) and the [privacy policy](PRIVACY.md).
 
 ## Limitations
 
