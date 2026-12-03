@@ -2,7 +2,7 @@
  * @jest-environment node
  */
 /// <reference types="node" />
-import { existsSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 /*
@@ -146,7 +146,7 @@ describe('release.yml', () => {
 
   it('pushes the tag only after the zip check and before the publish', () => {
     const order = [
-      'scripts/tag-release.sh --no-push',
+      'version=$(bash scripts/tag-release.sh)',
       'npm run zip',
       'name: Check the zip',
       'git push --atomic',
@@ -163,7 +163,7 @@ describe('release.yml', () => {
     expect(RELEASE_YML).toContain('--verify-tag');
   });
 
-  it('is the only release workflow', () => {
-    expect(existsSync(join(WORKFLOWS, 'tag-release.yml'))).toBe(false);
+  it('is the only workflow besides ci.yml, so no push or tag starts a release', () => {
+    expect(readdirSync(WORKFLOWS).sort()).toEqual(['ci.yml', 'release.yml']);
   });
 });

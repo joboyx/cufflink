@@ -112,7 +112,7 @@ describe('scripts/tag-release.sh', () => {
     for (const made of repos) rmSync(made.dir, { recursive: true, force: true });
   });
 
-  it('tags the package.json version on the first run, as the bot, and pushes only the tag', () => {
+  it('tags the package.json version on the first run, as the bot, and pushes nothing', () => {
     const r = repo();
     const head = r.git(r.work, 'rev-parse', 'HEAD');
 
@@ -121,11 +121,11 @@ describe('scripts/tag-release.sh', () => {
     expect(result.status).toBe(0);
     expect(result.stdout).toBe('1.4.0\n');
     expect(r.git(r.work, 'cat-file', '-t', 'v1.4.0')).toBe('tag');
+    expect(r.git(r.work, 'rev-parse', 'v1.4.0^{commit}')).toBe(head);
     expect(r.git(r.work, 'tag', '-l', '--format=%(taggername)|%(contents:subject)', 'v1.4.0')).toBe(
       `${BOT}|v1.4.0`,
     );
-    expect(r.remoteTag('v1.4.0')).toBe(head);
-    expect(r.git(r.origin, 'rev-parse', 'main')).toBe(head);
+    expect(r.remoteTag('v1.4.0')).toBe('');
     // The bot identity is passed per command; the clone's own config stays without a user.
     expect(
       spawnSync('git', ['config', '--local', '--get-regexp', '^user\\.'], {
@@ -148,7 +148,7 @@ describe('scripts/tag-release.sh', () => {
     expect(result.stdout).toBe('1.4.2\n');
     expect(r.git(r.work, 'rev-parse', 'HEAD')).toBe(head);
     expect(r.git(r.work, 'log', '-1', '--pretty=%s')).toBe('fix: third');
-    expect(r.remoteTag('v1.4.2')).toBe(head);
+    expect(r.git(r.work, 'rev-parse', 'v1.4.2^{commit}')).toBe(head);
   });
 
   it('releases a raised package.json version when its tag is free', () => {
@@ -193,23 +193,13 @@ describe('scripts/tag-release.sh', () => {
     expect(r.remoteTag('v1.4.0')).toBe(side);
   });
 
-  it('keeps the tag local with --no-push', () => {
-    const r = repo();
-
-    const result = r.tagRelease('--no-push');
-
-    expect(result.stdout).toBe('1.4.0\n');
-    expect(r.git(r.work, 'tag', '--list')).toBe('v1.4.0');
-    expect(r.remoteTag('v1.4.0')).toBe('');
-  });
-
-  it('refuses an unknown argument and a version that is not X.Y.Z', () => {
+  it('refuses an argument and a version that is not X.Y.Z', () => {
     const bad = repo('1.4');
     const unknown = repo().tagRelease('--push');
     const notSemver = bad.tagRelease();
 
     expect(unknown.status).toBe(2);
-    expect(unknown.stderr).toMatch(/usage: scripts\/tag-release\.sh \[--no-push\]/);
+    expect(unknown.stderr).toMatch(/usage: scripts\/tag-release\.sh$/m);
     expect(notSemver.status).toBe(1);
     expect(notSemver.stderr).toMatch(/package\.json version is not X\.Y\.Z: 1\.4/);
     expect(bad.git(bad.work, 'tag', '--list')).toBe('');

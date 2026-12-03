@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Tag the checked-out main commit with the next free vX.Y.Z and push the tag.
+# Tag the checked-out main commit with the next free vX.Y.Z, in this clone
+# only. The release workflow builds and checks the zip, then pushes the tag.
 #
-# Usage: scripts/tag-release.sh [--no-push]   (from a full clone whose origin is the repository)
+# Usage: scripts/tag-release.sh   (from a full clone whose origin is the repository)
 #
 # The script prints the version on stdout and nothing else. It prints nothing
 # when it skips. Progress and git output go to stderr.
@@ -11,20 +12,15 @@
 #   `v<version>` is not a tag, local or on origin. So package.json holds the
 #   base version: a pull request that raises it releases that version, and
 #   patch releases do not change it.
-# - Make the annotated tag `v<version>` as github-actions[bot]. Unless
-#   --no-push, push the tag. The script never commits: main is protected, and
-#   the release builds the zip with the tag version set in package.json.
+# - Make the annotated tag `v<version>` as github-actions[bot]. The script
+#   never commits: main is protected, and the release builds the zip with the
+#   tag version set in package.json.
 set -euo pipefail
 
-push=1
-case "${1:-}" in
-  "") ;;
-  --no-push) push=0 ;;
-  *)
-    echo 'usage: scripts/tag-release.sh [--no-push]' >&2
-    exit 2
-    ;;
-esac
+if (($#)); then
+  echo 'usage: scripts/tag-release.sh' >&2
+  exit 2
+fi
 
 # Keep stdout for the chosen version.
 exec 3>&1 1>&2
@@ -54,7 +50,4 @@ done
 # The bot identity goes on the command, so the clone's config stays as it was.
 git -c "user.name=github-actions[bot]" -c "user.email=41898282+github-actions[bot]@users.noreply.github.com" \
   tag -a "v${version}" -m "v${version}"
-if ((push)); then
-  git push --atomic origin "v${version}"
-fi
 echo "$version" >&3

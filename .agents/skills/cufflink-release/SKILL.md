@@ -13,7 +13,7 @@ A merge to `main` is a release. Nobody tags or publishes by hand: do not push a 
 | ---- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1    | Push to `main` (a merged pull request) | `ci.yml` runs the `test` check.                                                                                                                                                                            |
 | 2    | `ci.yml` job `release-gate`            | Runs only after every check passed, and only while the tested commit is still the tip of `main`. When a newer merge landed, it skips; the newer run releases.                                              |
-| 3    | `ci.yml` job `release` → `release.yml` | `scripts/tag-release.sh --no-push`: skip when `HEAD` already has a `v*` tag; else start at the `package.json` version and bump the patch past every taken tag. Makes the annotated tag `vX.Y.Z` locally.   |
+| 3    | `ci.yml` job `release` → `release.yml` | `scripts/tag-release.sh`: skip when `HEAD` already has a `v*` tag; else start at the `package.json` version and bump the patch past every taken tag. Makes the annotated tag `vX.Y.Z` locally.             |
 | 4    | `release.yml`                          | Sets the version in `package.json` (not committed), `npm run zip`, checks that the zip's manifest has the tag version, pushes the tag, then publishes the GitHub Release with the zip and generated notes. |
 
 `release.yml` has no trigger of its own (`workflow_call` only). `test/release-workflows.test.ts` and `test/tag-release.test.ts` guard the chain. CI never commits: `package.json` on `main` holds the base version only, and patch releases do not change it.
@@ -49,11 +49,11 @@ Pass: the tag is the expected `vX.Y.Z`, `draft` is `false`, and the assets list 
 
 ## When no release appears
 
-| Symptom                                    | Cause and fix                                                                                                                                        |
-| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `release-gate` and `release` skipped       | A check failed, or a newer merge landed first (its run releases). Fix the check in a new pull request.                                               |
-| `release` failed before `Push the tag`     | No tag and no release reached GitHub. Fix the cause in a new pull request; its merge releases.                                                       |
-| The tag exists but the Release step failed | Report it to the owner. A re-run skips, because `HEAD` already has the tag. Do not tag or publish by hand; the next merge releases the next version. |
+| Symptom                                    | Cause and fix                                                                                                                                             |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `release-gate` and `release` skipped       | A check failed, or a newer merge landed first (its run releases). Fix the check in a new pull request.                                                    |
+| `release` failed before `Push the tag`     | No tag and no release reached GitHub. Fix the cause in a new pull request; its merge releases.                                                            |
+| The tag exists but the Release step failed | Re-run the failed jobs (`gh run rerun <run id> --failed`): the release job finds the tag with no Release and publishes it. Do not tag or publish by hand. |
 
 Never delete or move a published tag, and never force-push, without the owner's explicit yes.
 

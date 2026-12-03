@@ -6,7 +6,7 @@
 # a push, tag or dispatch trigger here: it would release a commit before its
 # checks pass.
 #
-# Order: tag-release.sh makes the tag only in this checkout (--no-push). The
+# Order: tag-release.sh makes the tag only in this checkout. The
 # zip build and its check run next. The tag push comes only after the zip
 # check passed, so a failed build leaves no tag on GitHub.
 #
@@ -44,15 +44,24 @@ jobs:
           cache: npm
       - run: npm ci
 
-      # Prints only the version on stdout, nothing when there is nothing to
-      # release. Behavior tests: test/tag-release.test.ts.
+      # Prints only the version on stdout, nothing when HEAD already has a
+      # tag. Behavior tests: test/tag-release.test.ts.
+      # A HEAD tag with no GitHub Release is a run whose publish step failed
+      # after the tag push: a re-run releases that tag again instead of
+      # ending green with no Release. The tag push is then a no-op.
       - id: tag
         name: Tag the release locally
         run: |
           set -euo pipefail
-          version=$(bash scripts/tag-release.sh --no-push)
+          version=$(bash scripts/tag-release.sh)
           if [[ -z "$version" ]]; then
-            echo "skip: nothing to release"
+            tag=$(git tag --points-at HEAD --list 'v*' | sort -V | tail -1)
+            if gh release view "$tag" --json tagName >/dev/null 2>&1; then
+              echo "skip: $tag is already released"
+            else
+              echo "resume: $tag has no GitHub Release"
+              version="${tag#v}"
+            fi
           fi
           echo "version=${version}" >>"$GITHUB_OUTPUT"
 
@@ -87,10 +96,8 @@ jobs:
         run: git push --atomic origin "v${VERSION}"
 
       # --verify-tag: fail instead of letting gh make a new tag when the tag
-      # is not on GitHub. If this step fails after the push, a re-run skips
-      # (HEAD already has the tag) and the next merge releases the next
-      # version; the tag of this run stays without a Release until the owner
-      # decides.
+      # is not on GitHub. If this step fails after the push, re-run the
+      # failed jobs: the tag step resumes the tag that has no Release.
       - name: Publish the GitHub Release
         if: steps.tag.outputs.version != ''
         env:
